@@ -2,7 +2,7 @@
   "name": "kisanmitra-root",
   "private": true,
   "scripts": {
-    "start": "node server.js",
+    "start": "node server/server.js",
     "dev": "npm --prefix client run dev"
   },
   "dependencies": {
