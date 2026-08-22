@@ -24,7 +24,6 @@ const seedAdmin = async () => {
         console.log("=================================");
         console.log("Default admin account created:");
         console.log("Email   :", DEFAULT_ADMIN_EMAIL);
-        console.log("Password:", DEFAULT_ADMIN_PASSWORD);
         console.log("Please change this password after first login.");
         console.log("=================================");
     } catch (error) {
