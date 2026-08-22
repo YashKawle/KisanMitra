@@ -4,10 +4,8 @@ const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
 const { createOrder, getMyOrders, updateOrderStatus } = require("../controllers/orderController");
 
-router.use(authMiddleware);
-
-router.post("/orders", createOrder);
-router.get("/orders/mine", getMyOrders);
-router.put("/orders/:id", updateOrderStatus);
+router.post("/orders", authMiddleware, createOrder);
+router.get("/orders/mine", authMiddleware, getMyOrders);
+router.put("/orders/:id", authMiddleware, updateOrderStatus);
 
 module.exports = router;

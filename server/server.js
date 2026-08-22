@@ -40,6 +40,8 @@ app.use((req, res, next) => {
 // Serve uploaded files (profile photos / documents) if any are added
 app.use("/uploads", express.static("uploads"));
 
+app.get("/health", (req, res) => res.json({ status: "ok" }));
+
 // ================== Routes ==================
 
 app.use("/", authRoutes);
@@ -49,8 +51,6 @@ app.use("/", listingRoutes);
 app.use("/", equipmentRoutes);
 app.use("/", orderRoutes);
 app.use("/", settingsRoutes);
-
-app.get("/health", (req, res) => res.json({ status: "ok" }));
 
 app.use(notFound);
 app.use(errorHandler);
