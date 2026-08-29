@@ -69,6 +69,16 @@ a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button, input { font: inherit; }
 
+:root[data-theme='dark'] input::placeholder,
+:root[data-theme='dark'] textarea::placeholder,
+:root[data-theme='dark'] select::placeholder,
+:root[data-theme='dark'] ::-webkit-input-placeholder,
+:root[data-theme='dark'] ::-moz-placeholder,
+:root[data-theme='dark'] :-ms-input-placeholder {
+  color: #cfe4cf;
+  opacity: 1;
+}
+
 #root { min-height: 100vh; }
 .app-layout {
   min-height: 100vh;
