@@ -3,6 +3,7 @@ import DashboardShell from '../components/DashboardShell';
 import { Outlet } from 'react-router-dom';
 
 const millerNavItems = [
+  { to: '/', label: 'Home' },
   { to: '/dashboard/miller', label: 'Dashboard' },
   { to: '/dashboard/miller/profile', label: 'My Profile' },
   { to: '/dashboard/miller/inventory', label: 'My Listings' },

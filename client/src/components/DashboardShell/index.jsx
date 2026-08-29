@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import '../../styles/dashboard.css';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import ThemeToggle from '../ThemeToggle';
 
 const roleIcons = {
   farmer: 'fa-seedling',
@@ -51,13 +50,19 @@ const DashboardShell = ({ title, subtitle, user, navItems, children }) => {
     navigate('/login');
   };
 
+  useEffect(() => {
+    const handleToggleSidebar = () => setIsSidebarOpen((prev) => !prev);
+    window.addEventListener('kisanmitra:toggle-sidebar', handleToggleSidebar);
+
+    return () => {
+      window.removeEventListener('kisanmitra:toggle-sidebar', handleToggleSidebar);
+    };
+  }, []);
+
   const closeSidebar = () => setIsSidebarOpen(false);
 
   return (
     <div className={`app-shell dashboard-shell ${themeClass}`}>
-      <button type="button" className="sidebar-toggle" aria-label="Toggle dashboard menu" onClick={() => setIsSidebarOpen((prev) => !prev)}>
-        <i className="fas fa-bars" />
-      </button>
       <div className={`sidebar-backdrop ${isSidebarOpen ? 'is-visible' : ''}`} onClick={closeSidebar} />
       <aside className={`sidebar ${isSidebarOpen ? 'is-open' : ''}`}>
         <div className="sidebar-header">
@@ -90,7 +95,6 @@ const DashboardShell = ({ title, subtitle, user, navItems, children }) => {
             <p className="page-description">Stay on top of your day with a calm, focused workspace built for farm operations.</p>
           </div>
           <div className="header-actions">
-            <ThemeToggle />
             <div className="user-chip">
               <img src="/images/account.png" alt="User avatar" />
               <div className="name">

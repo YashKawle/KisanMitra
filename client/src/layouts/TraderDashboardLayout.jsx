@@ -3,6 +3,7 @@ import DashboardShell from '../components/DashboardShell';
 import { Outlet } from 'react-router-dom';
 
 const traderNavItems = [
+  { to: '/', label: 'Home' },
   { to: '/dashboard/trader', label: 'Dashboard' },
   { to: '/dashboard/trader/profile', label: 'My Profile' },
   { to: '/dashboard/trader/purchases', label: 'My Transactions' },

@@ -441,6 +441,23 @@
 }
 @media (max-width: 560px) {
   .harvest-hero__inner { padding: 5rem 1.25rem 3rem; }
+  .harvest-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hv-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .harvest-hero__title {
+    max-width: none;
+  }
+  .harvest-hero__subtitle {
+    max-width: none;
+  }
+  .harvest-hero__card {
+    padding: 1.2rem 1rem;
+  }
   .hv-section { padding: 3.5rem 1.25rem; }
   .hv-stats-grid { grid-template-columns: 1fr 1fr; }
   .bento-grid { grid-template-columns: 1fr; }

@@ -3,6 +3,7 @@ import DashboardShell from '../components/DashboardShell';
 import { Outlet } from 'react-router-dom';
 
 const adminNavItems = [
+  { to: '/', label: 'Home' },
   { to: '/dashboard/admin', label: 'Dashboard' },
   { to: '/dashboard/admin/users', label: 'Manage Users' },
   { to: '/dashboard/admin/listings', label: 'Manage Listings' },

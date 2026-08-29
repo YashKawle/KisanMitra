@@ -3,6 +3,7 @@ import DashboardShell from '../components/DashboardShell';
 import { Outlet } from 'react-router-dom';
 
 const farmerNavItems = [
+  { to: '/', label: 'Home' },
   { to: '/dashboard/farmer', label: 'Dashboard' },
   { to: '/dashboard/farmer/profile', label: 'My Profile' },
   { to: '/dashboard/farmer/crops', label: 'My Listings' },
